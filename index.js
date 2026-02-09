@@ -13,9 +13,17 @@ app.get('/oi', (req, res) => {
 
 const lista = ['Rick Sanchez', 'Morty Smith', 'Beth Smith']
 
-app.get('/personagens',(req,res)=>{
+app.get('/personagens', (req, res) => {
   res.send(lista)
 })
+
+app.get('/personagens/:id', (req, res) => {
+  const id = req.params.id;
+  let personagem = lista[id - 1];
+  res.send(personagem)
+})
+
+
 
 
 app.listen(port, () => {
