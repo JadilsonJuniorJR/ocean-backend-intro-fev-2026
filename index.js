@@ -23,7 +23,13 @@ app.get('/personagens/:id', (req, res) => {
   res.send(personagem)
 })
 
+app.use(express.json())
 
+app.post('/personagens/', (req, res) => {
+  const novoPersonagem = req.body.nome;
+  lista.push(novoPersonagem)
+  res.send(novoPersonagem)
+})
 
 
 app.listen(port, () => {
