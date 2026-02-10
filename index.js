@@ -31,6 +31,12 @@ app.post('/personagens/', (req, res) => {
   res.send(novoPersonagem)
 })
 
+app.put('/personagens/:id', (req, res) => {
+  const id = req.params.id;
+  const nomeAtualizado=req.body.nome;
+  lista[id - 1]= nomeAtualizado;
+  res.send("Personagem Atualizado")
+})
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
